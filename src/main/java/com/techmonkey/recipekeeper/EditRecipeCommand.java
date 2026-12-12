@@ -3,7 +3,6 @@ package com.techmonkey.recipekeeper;
 import com.google.gson.JsonObject;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import java.io.IOException;
 import java.util.List;
@@ -12,6 +11,7 @@ import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -35,27 +35,27 @@ public final class EditRecipeCommand {
     private EditRecipeCommand() {
     }
 
-    private static final SuggestionProvider<CommandSourceStack> RECIPE_IDS = (context, builder) -> {
+    private static final SuggestionProvider<CommandSourceStack> RECIPE_IDS = SuggestionProviders.serverOnly((server, context, builder) -> {
         String typed = builder.getRemaining().toLowerCase();
-        context.getSource().getServer().getRecipeManager().getRecipes().stream()
+        server.getRecipeManager().getRecipes().stream()
                 .map(holder -> holder.id().identifier().toString())
                 .filter(id -> id.contains(typed))
                 .sorted()
                 .limit(200)
                 .forEach(builder::suggest);
         return builder.buildFuture();
-    };
+    });
 
-    private static final SuggestionProvider<CommandSourceStack> CHANGED_IDS = (context, builder) -> {
+    private static final SuggestionProvider<CommandSourceStack> CHANGED_IDS = SuggestionProviders.serverOnly((server, context, builder) -> {
         EditsPack.listFiles().forEach(id -> builder.suggest(id.toString()));
         return builder.buildFuture();
-    };
+    });
 
-    private static final SuggestionProvider<CommandSourceStack> ITEM_IDS = (context, builder) -> {
+    private static final SuggestionProvider<CommandSourceStack> ITEM_IDS = SuggestionProviders.serverOnly((server, context, builder) -> {
         String typed = builder.getRemaining().toLowerCase();
         BuiltInRegistries.ITEM.keySet().stream().map(Identifier::toString).filter(id -> id.contains(typed)).sorted().limit(200).forEach(builder::suggest);
         return builder.buildFuture();
-    };
+    });
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("editrecipe")
