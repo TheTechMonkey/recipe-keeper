@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "toms_storage"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PTP",
+    "TCT",
+    "PTP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "C": "minecraft:chest",
+    "T": "#minecraft:trapdoors"
+  },
+  "result": {
+    "id": "toms_storage:inventory_proxy"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "toms_storage"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    " C ",
+    "S S"
+  ],
+  "key": {
+    "C": "toms_storage:inventory_cable_connector",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "toms_storage:inventory_cable_connector_framed"
+  }
+}

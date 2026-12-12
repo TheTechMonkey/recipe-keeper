@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "toms_storage"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A A",
+    " B ",
+    "A A"
+  ],
+  "key": {
+    "A": "#minecraft:planks",
+    "B": "toms_storage:inventory_cable_connector"
+  },
+  "result": {
+    "id": "toms_storage:inventory_connector"
+  }
+}

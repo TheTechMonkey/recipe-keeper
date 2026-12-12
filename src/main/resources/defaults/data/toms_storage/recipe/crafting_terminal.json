@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "toms_storage"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AB"
+  ],
+  "key": {
+    "A": "minecraft:crafting_table",
+    "B": "toms_storage:storage_terminal"
+  },
+  "result": {
+    "id": "toms_storage:crafting_terminal"
+  }
+}

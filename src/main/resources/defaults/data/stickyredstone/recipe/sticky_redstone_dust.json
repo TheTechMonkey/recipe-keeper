@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "stickyredstone"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "#c:dusts/redstone",
+    "B": "minecraft:honey_bottle"
+  },
+  "result": {
+    "id": "stickyredstone:sticky_redstone_dust",
+    "count": 8
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "toms_storage"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "aGg",
+    "PEP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "a": "minecraft:spyglass",
+    "C": "minecraft:comparator",
+    "E": "minecraft:ender_pearl",
+    "G": "minecraft:glowstone",
+    "g": "minecraft:glass"
+  },
+  "result": {
+    "id": "toms_storage:wireless_terminal"
+  }
+}

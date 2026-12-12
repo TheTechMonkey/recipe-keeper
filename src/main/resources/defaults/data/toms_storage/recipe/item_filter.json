@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "toms_storage"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "R R",
+    " W ",
+    "R R"
+  ],
+  "key": {
+    "R": "#minecraft:planks",
+    "W": "#minecraft:trapdoors"
+  },
+  "result": {
+    "id": "toms_storage:item_filter"
+  }
+}

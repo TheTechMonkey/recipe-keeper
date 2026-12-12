@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "recipe_keeper",
+  "version": "${version}",
+  "name": "Recipe Keeper",
+  "description": "Edit, add and disable recipes in game. Hold or hover an item, press K (or run /editrecipe), change the recipe and save. Changes reach every player right away.",
+  "authors": ["TechMonkey"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.techmonkey.recipekeeper.RecipeKeeper"],
+    "client": ["com.techmonkey.recipekeeper.client.RecipeKeeperClient"]
+  },
+  "mixins": [
+    "recipe_keeper.mixins.json",
+    {
+      "config": "recipe_keeper.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "minecraft": "~26.4",
+    "fabricloader": ">=0.19.5",
+    "fabric-api": ">=0.169.3",
+    "java": ">=25"
+  }
+}

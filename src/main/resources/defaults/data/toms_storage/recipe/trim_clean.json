@@ -1,0 +1,18 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "toms_storage"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "toms_storage:painted_trim",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "toms_storage:trim"
+  }
+}

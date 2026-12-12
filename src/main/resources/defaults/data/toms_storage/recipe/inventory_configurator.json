@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "toms_storage"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " T",
+    "S "
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "T": "#toms_storage:trims"
+  },
+  "result": {
+    "id": "toms_storage:inventory_configurator"
+  }
+}

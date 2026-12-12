@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "toms_storage"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "toms_storage:item_filter",
+    "minecraft:comparator",
+    "minecraft:name_tag"
+  ],
+  "result": {
+    "id": "toms_storage:tag_item_filter"
+  }
+}

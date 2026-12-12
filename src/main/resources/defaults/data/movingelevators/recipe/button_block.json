@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "movingelevators"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "#c:ingots/iron",
+    "B": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "movingelevators:button_block"
+  }
+}
