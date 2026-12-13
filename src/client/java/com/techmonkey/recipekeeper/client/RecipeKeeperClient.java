@@ -3,7 +3,9 @@ package com.techmonkey.recipekeeper.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.techmonkey.recipekeeper.client.mixin.AbstractContainerScreenAccessor;
 import net.fabricmc.api.ClientModInitializer;
+import com.techmonkey.recipekeeper.net.EditorPayloads;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
@@ -30,6 +32,11 @@ public final class RecipeKeeperClient implements ClientModInitializer {
     public void onInitializeClient() {
         // New id (was key.recipe_keeper.edit on K, which clashed with Iris and others) so the new default applies.
         editKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.recipe_keeper.edit_item", InputConstants.Type.KEYBOARD, InputConstants.KEY_PERIOD, KeyMapping.Category.CREATIVE));
+
+        ClientPlayNetworking.registerGlobalReceiver(EditorPayloads.Open.TYPE, (payload, context) ->
+                context.client().execute(() -> RecipeEditorScreen.openFromServer(payload.data())));
+        ClientPlayNetworking.registerGlobalReceiver(EditorPayloads.Status.TYPE, (payload, context) ->
+                context.client().execute(() -> RecipeEditorScreen.showStatus(payload.message(), payload.ok())));
 
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
             while (editKey.consumeClick()) {

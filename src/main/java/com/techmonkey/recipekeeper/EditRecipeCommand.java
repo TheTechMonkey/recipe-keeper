@@ -70,6 +70,10 @@ public final class EditRecipeCommand {
                 .then(Commands.literal("new")
                         .executes(context -> {
                             ServerPlayer player = context.getSource().getPlayerOrException();
+                            if (EditorService.hasScreen(player)) {
+                                EditorService.openNew(player, player.getMainHandItem());
+                                return 1;
+                            }
                             RecipeDraft draft = new RecipeDraft();
                             ItemStack held = player.getMainHandItem();
                             if (!held.isEmpty()) {
@@ -90,7 +94,7 @@ public final class EditRecipeCommand {
     private static int editHeldItem(ServerPlayer player) {
         ItemStack held = player.getMainHandItem();
         if (held.isEmpty()) {
-            player.sendSystemMessage(Component.literal("Hold the item whose recipe you want to change, then try again. In creative you can also hover over an item in your inventory and press K.").withStyle(ChatFormatting.YELLOW));
+            player.sendSystemMessage(Component.literal("Hold the item whose recipe you want to change, then try again. You can also hover over an item in JEI or your inventory and press the edit key (period by default).").withStyle(ChatFormatting.YELLOW));
             return 0;
         }
         return showRecipesFor(player, held.getItem());
@@ -106,6 +110,10 @@ public final class EditRecipeCommand {
 
     private static int showRecipesFor(ServerPlayer player, Item item) {
         MinecraftServer server = player.level().getServer();
+        if (EditorService.hasScreen(player)) {
+            EditorService.open(player, item, null);
+            return 1;
+        }
         List<RecipeFiles.Found> recipes = RecipeFiles.recipesMaking(server, item);
         if (recipes.isEmpty()) {
             RecipeDraft draft = new RecipeDraft();
@@ -132,6 +140,10 @@ public final class EditRecipeCommand {
         }
         Object result = RecipeFiles.toDraft(id, json);
         if (result instanceof RecipeDraft draft) {
+            if (EditorService.hasScreen(player)) {
+                EditorService.open(player, draft.result.getItem(), id);
+                return 1;
+            }
             EditorMenu.open(player, draft);
             return 1;
         }

@@ -12,6 +12,8 @@ public final class RecipeKeeper implements ModInitializer {
     @Override
     public void onInitialize() {
         EditsPack.createIfMissing();
+        com.techmonkey.recipekeeper.net.EditorPayloads.register();
+        EditorService.registerReceivers();
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> EditRecipeCommand.register(dispatcher));
     }
 }

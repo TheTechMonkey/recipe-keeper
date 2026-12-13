@@ -4,19 +4,17 @@ A Fabric mod for Minecraft 26.4 that lets operators edit, add and turn off recip
 
 ## Editing a recipe
 
-Press the **edit key** (period `.` by default, change it under Controls, Creative, "Edit recipe of item") while the mouse is over an item:
+Press the **edit key** (period `.` by default; change it under Controls, Creative, "Edit recipe of item") while the mouse is over an item in JEI, your inventory or the creative inventory. In the world, hold the item and press it, or run `/editrecipe`.
 
-- **In JEI:** hover any item in JEI's item list, bookmarks or a recipe it's showing.
-- **In your inventory or the creative inventory:** hover the item.
-- **In the world:** hold the item, or run `/editrecipe`.
+The editor opens on that item's recipes:
 
-If the item already has recipes, pick the one to change or add a new one. Then, in the editor:
-
-- **Grid:** pick up any item and click a slot to use it there. Your item is never taken. Click an ingredient empty-handed to remove it. Shift-click an item in your inventory to drop it into the next empty slot.
-- **Tags:** right-click an ingredient to accept any item in one of its tags, like any plank or any wool. Keep right-clicking to go through its tags.
-- **Result:** click with an item to set what the recipe makes. Click empty-handed to make more or fewer (right-click for fewer).
-- **Type:** crafting table, crafting table in any order, furnace, blast furnace, smoker, campfire or stonecutter. Furnace types also get cook time and experience buttons.
-- **Save** sends the recipe to everyone. **Disable** turns a recipe off, and **Restore original** undoes your changes. Both ask you to click twice.
+- **`<` `>`** step through every recipe that makes the item. **+ New** starts another one.
+- **Type** switches between crafting table, crafting table in any order, furnace, blast furnace, smoker, campfire and stonecutter. Right-click it to go back.
+- **Click a slot** to select it (it turns green), then fill it by clicking an item in the inventory strip, **dragging an item from JEI** onto any slot, or typing an id or `#tag` and pressing Set or Enter. Filling a slot moves on to the next empty one.
+- **Right-click a slot** to accept any item in one of its tags, like any plank. Keep right-clicking for the next tag. **Shift-click** clears a slot.
+- **The big slot** is the result. Scroll over it, or use - and +, to change how many it makes.
+- Furnace types get **Seconds** and **XP** boxes.
+- **Save** sends the recipe to everyone right away. **Disable** turns a recipe off and **Restore** undoes your changes; both ask you to click twice.
 
 ## Commands (operators)
 
