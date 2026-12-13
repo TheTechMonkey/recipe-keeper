@@ -4,8 +4,11 @@ A Fabric mod for Minecraft 26.4 that lets operators edit, add and turn off recip
 
 ## Editing a recipe
 
-- **In creative:** open your inventory, hover over any item and press **K**.
-- **In the world:** hold the item and press **K**, or run `/editrecipe`.
+Press the **edit key** (period `.` by default, change it under Controls, Creative, "Edit recipe of item") while the mouse is over an item:
+
+- **In JEI:** hover any item in JEI's item list, bookmarks or a recipe it's showing.
+- **In your inventory or the creative inventory:** hover the item.
+- **In the world:** hold the item, or run `/editrecipe`.
 
 If the item already has recipes, pick the one to change or add a new one. Then, in the editor:
 
@@ -27,6 +30,6 @@ If the item already has recipes, pick the one to change or add a new one. Then, 
 
 On the server in `config/recipe-keeper/recipe-keeper-edits`, as normal recipe files. You can also edit those by hand and run `/reload`. The first time it runs, the mod fills that folder with the pack's starting recipes.
 
-Only the server needs the mod for the editor and commands. Players need it too for the K key.
+Only the server needs the mod for the editor and commands. Players need it too for the edit key. JEI is optional.
 
 MIT license.

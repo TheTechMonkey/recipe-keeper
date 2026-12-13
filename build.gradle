@@ -24,6 +24,9 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    // JEI is optional at runtime; compile against the copy in libs/ (not committed).
+    compileOnly files("libs/jei-26.4-fabric-32.3.0.7.jar")
+    clientCompileOnly files("libs/jei-26.4-fabric-32.3.0.7.jar")
 }
 
 java {
